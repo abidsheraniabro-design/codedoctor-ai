@@ -1,0 +1,14 @@
+# Usage: docker compose -f docker-compose.yml -f docker-compose.android.yml up --build
+services:
+  codedoctor:
+    build:
+      context: .
+      dockerfile: docker/android.Dockerfile
+    image: codedoctor-ai:android
+    environment:
+      ANDROID_HOME: /opt/android-sdk
+      ANDROID_SDK_ROOT: /opt/android-sdk
+      JAVA_HOME: /opt/java-home
+      CODEDOCTOR_GRADLE: gradle
+      CODEDOCTOR_DATA_DIR: /data
+      CODEDOCTOR_DB: /data/codedoctor.db

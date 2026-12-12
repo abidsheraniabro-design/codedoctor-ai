@@ -1,0 +1,56 @@
+name: Real APK end-to-end
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 4 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  build-apk:
+    name: Build a real debug APK with Gradle
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Install Android platform and build tools
+        run: sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+
+      - name: Install backend dependencies
+        run: pip install -r backend/requirements.txt
+
+      - name: Build WebView APK
+        working-directory: backend
+        env:
+          CODEDOCTOR_DATA_DIR: ${{ runner.temp }}/codedoctor-apk
+          CODEDOCTOR_DB: ${{ runner.temp }}/codedoctor-apk/codedoctor.db
+          CODEDOCTOR_SECRET: ci-only-secret
+          CODEDOCTOR_BUILD_TIMEOUT: "1500"
+        run: python scripts/smoke_apk.py
+
+      - name: Upload produced APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: codedoctor-generated-apk
+          path: ${{ runner.temp }}/codedoctor-apk/artifacts/*.apk
+          if-no-files-found: error

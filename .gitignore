@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+backend/data/
+backend/.env
+*.db
+*.db-wal
+*.db-shm
+
+# Node
+node_modules/
+frontend/dist/
+frontend/.vite/
+*.tsbuildinfo
+npm-debug.log*
+frontend/.env
+
+# Build artifacts
+*.apk
+*.aab
+*.zip
+!frontend/public/**/*.zip
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
