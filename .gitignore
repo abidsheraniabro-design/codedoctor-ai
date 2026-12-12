@@ -29,3 +29,6 @@ frontend/.env
 .idea/
 .vscode/
 *.swp
+
+# Antigem local server state
+.antigem/

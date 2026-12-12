@@ -48,6 +48,21 @@ The default image does **not** include JDK/Android SDK/Gradle, so APK builds wil
 docker compose -f docker-compose.yml -f docker-compose.android.yml up --build
 ```
 
+### Android — run it inside Antigem (proot-distro)
+
+CodeDoctor AI can run as a local server on the phone, with all data kept on-device:
+
+```bash
+# from Antigem's terminal, in the repo
+bash scripts/antigem-setup.sh                 # app: analysis, AI, preview
+bash scripts/antigem-setup.sh --with-android  # + JDK/Gradle/Android SDK for APKs
+bash scripts/antigem-start.sh --bg
+# open http://127.0.0.1:8000
+bash scripts/antigem-stop.sh
+```
+
+`bash scripts/antigem-doctor.sh` reports the exact environment (Ubuntu, Python, Node, Java, Gradle, SDK, Flutter, port, disk). Full guide, requirements, storage estimates and troubleshooting: **[docs/ANTIGEM.md](docs/ANTIGEM.md)**.
+
 ### Local development
 
 Requirements: Python 3.11+ (3.12 recommended), Node.js 20+.
@@ -144,7 +159,7 @@ backend/   FastAPI + SQLite + static analyzers + converters + AI layer + Gradle 
 - `backend/app/apk_builder.py` — validation, toolchain detection, generated wrapper, Gradle process control, artifacts.
 - `backend/app/routers/` — projects, analysis, conversion, AI, preview, builds, system endpoints.
 
-More detail: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · API reference: [docs/API.md](docs/API.md).
+More detail: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · API reference: [docs/API.md](docs/API.md) · Android/Antigem: [docs/ANTIGEM.md](docs/ANTIGEM.md).
 
 ---
 

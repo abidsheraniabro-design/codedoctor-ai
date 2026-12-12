@@ -52,6 +52,14 @@ jobs:
       - name: Verify build output
         run: test -f frontend/dist/index.html
 
+  scripts:
+    name: Shell script syntax
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Parse all Antigem scripts
+        run: bash -n scripts/antigem-*.sh scripts/antigem/*.sh
+
   docker:
     name: Docker image build
     runs-on: ubuntu-latest

@@ -2,6 +2,8 @@
 
 CodeDoctor AI does not fabricate APKs. A build succeeds only when the toolchain produced an `.apk` file that is copied into the artifact store and downloadable through `/api/builds/{id}/apk`.
 
+> Running on a phone? See [ANTIGEM.md](ANTIGEM.md) for the on-device Ubuntu toolchain setup and launcher scripts.
+
 ## 1. Server toolchain
 
 Minimum for web wrappers, Android Java/Kotlin and React Native:

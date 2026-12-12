@@ -1,14 +1,20 @@
-.PHONY: help install dev-backend dev-frontend build test test-backend smoke-apk docker docker-android clean
+.PHONY: help install dev-backend dev-frontend build test test-backend smoke-apk docker docker-android antigem-setup antigem-setup-android antigem-start antigem-start-bg antigem-stop antigem-doctor clean
 
 help:
-	@echo "install         Install backend (venv) and frontend dependencies"
-	@echo "dev-backend     Run FastAPI with reload on :8000"
-	@echo "dev-frontend    Run Vite dev server on :5173"
-	@echo "build           Build the production frontend"
-	@echo "test            Run backend tests and frontend build"
-	@echo "smoke-apk       Build a real debug APK from a generated web project"
-	@echo "docker          Build and run the standard image (:8000)"
-	@echo "docker-android  Build and run the image with the Android toolchain"
+	@echo "install               Install backend (venv) and frontend dependencies"
+	@echo "dev-backend           Run FastAPI with reload on :8000"
+	@echo "dev-frontend          Run Vite dev server on :5173"
+	@echo "build                 Build the production frontend"
+	@echo "test                  Run backend tests and frontend build"
+	@echo "smoke-apk             Build a real debug APK from a generated web project"
+	@echo "docker                Build and run the standard image (:8000)"
+	@echo "docker-android        Build and run the image with the Android toolchain"
+	@echo "antigem-setup         One-time setup inside Ubuntu (proot-distro)"
+	@echo "antigem-setup-android Setup + JDK, Gradle and Android SDK for APKs"
+	@echo "antigem-start         Run the server in the foreground"
+	@echo "antigem-start-bg      Run the server in the background"
+	@echo "antigem-stop          Stop the background server"
+	@echo "antigem-doctor        Report the Android/proot environment"
 
 install:
 	cd backend && python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
@@ -36,6 +42,24 @@ docker:
 
 docker-android:
 	docker compose -f docker-compose.yml -f docker-compose.android.yml up --build
+
+antigem-setup:
+	bash scripts/antigem-setup.sh
+
+antigem-setup-android:
+	bash scripts/antigem-setup.sh --with-android
+
+antigem-start:
+	bash scripts/antigem-start.sh
+
+antigem-start-bg:
+	bash scripts/antigem-start.sh --bg
+
+antigem-stop:
+	bash scripts/antigem-stop.sh
+
+antigem-doctor:
+	bash scripts/antigem-doctor.sh
 
 clean:
 	rm -rf frontend/dist frontend/node_modules backend/.venv backend/data
