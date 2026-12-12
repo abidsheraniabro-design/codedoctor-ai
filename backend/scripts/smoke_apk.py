@@ -1,9 +1,26 @@
-import os, sys, time
+"""End-to-end check of the real APK pipeline.
+
+Creates a tiny web project, starts a WebView build, polls until it finishes,
+and exits non-zero unless a real APK artifact was produced.
+"""
+import os
+import sys
+import time
+
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from app import apk_builder, storage
+
+from app import apk_builder, config, db, storage  # noqa: E402
+
+config.ensure_dirs()
+db.init_db()
 
 project = storage.create_project("APK smoke test")
-storage.write_file(project["id"], "index.html", """<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Smoke</title></head><body><h1>CodeDoctor wrapper</h1></body></html>""")
+storage.write_file(
+    project["id"],
+    "index.html",
+    '<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">'
+    "<title>Smoke</title></head><body><h1>CodeDoctor wrapper</h1></body></html>",
+)
 build = apk_builder.create_build(project["id"], "web")
 print("BUILD", build["id"], flush=True)
 for _ in range(240):

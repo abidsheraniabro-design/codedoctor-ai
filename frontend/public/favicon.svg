@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="CodeDoctor AI">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#38e2c8"/>
+      <stop offset="1" stop-color="#7c9cff"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="#070d18"/>
+  <rect x="1" y="1" width="62" height="62" rx="14" fill="none" stroke="#1c2c46" stroke-width="2"/>
+  <path d="M8 34h10l4-11 7 22 5-15 4 8h18" fill="none" stroke="url(#g)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M46 20v12M40 26h12" stroke="#38e2c8" stroke-width="3.4" stroke-linecap="round"/>
+</svg>
