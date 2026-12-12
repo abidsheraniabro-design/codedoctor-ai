@@ -116,7 +116,7 @@ See [docs/APK_BUILDING.md](docs/APK_BUILDING.md) for server setup, signing and c
 ## Testing
 
 ```bash
-cd backend && pytest -q          # 35 automated tests
+cd backend && pytest -q          # full backend test suite
 cd frontend && npm run build     # TypeScript type-check + production build
 ```
 
@@ -155,7 +155,7 @@ More detail: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · API reference: [doc
 - The mobile preview renders **web builds**. Flutter and native Android projects are not rendered as fake mockups.
 - AI output depends on the configured model. Every AI fix is re-analyzed, but verification only proves the targeted rule is gone — it does not prove the whole file is correct.
 - Preview executes project scripts in your browser inside an iframe. Only preview projects you trust; see [SECURITY.md](SECURITY.md).
-- Nothing here executes user code on the backend host. Build subprocesses are the only code execution path and must run on a dedicated, isolated machine.
+- Analysis never executes user code; it invokes parse-only compilers and static rules. Build subprocesses are the only place a project is compiled, and they must run on a dedicated, isolated machine.
 
 ---
 
