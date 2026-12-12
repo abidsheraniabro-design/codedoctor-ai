@@ -1,4 +1,4 @@
-.PHONY: help install dev-backend dev-frontend build test test-backend smoke-apk docker docker-android antigem-setup antigem-setup-android antigem-start antigem-start-bg antigem-stop antigem-doctor clean
+.PHONY: help install dev-backend dev-frontend build test test-backend smoke-apk docker docker-android antigem-setup antigem-setup-android antigem-install-command antigem-start antigem-start-bg antigem-stop antigem-doctor clean
 
 help:
 	@echo "install               Install backend (venv) and frontend dependencies"
@@ -11,6 +11,7 @@ help:
 	@echo "docker-android        Build and run the image with the Android toolchain"
 	@echo "antigem-setup         One-time setup inside Ubuntu (proot-distro)"
 	@echo "antigem-setup-android Setup + JDK, Gradle and Android SDK for APKs"
+	@echo "antigem-install-command  Install the codedoctor command on PATH"
 	@echo "antigem-start         Run the server in the foreground"
 	@echo "antigem-start-bg      Run the server in the background"
 	@echo "antigem-stop          Stop the background server"
@@ -48,6 +49,9 @@ antigem-setup:
 
 antigem-setup-android:
 	bash scripts/antigem-setup.sh --with-android
+
+antigem-install-command:
+	bash scripts/install-antigem-command.sh
 
 antigem-start:
 	bash scripts/antigem-start.sh

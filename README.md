@@ -59,6 +59,10 @@ bash scripts/antigem-setup.sh --with-android  # + JDK/Gradle/Android SDK for APK
 bash scripts/antigem-start.sh --bg
 # open http://127.0.0.1:8000
 bash scripts/antigem-stop.sh
+
+# optional shortcut on PATH
+bash scripts/install-antigem-command.sh
+codedoctor status
 ```
 
 `bash scripts/antigem-doctor.sh` reports the exact environment (Ubuntu, Python, Node, Java, Gradle, SDK, Flutter, port, disk). Full guide, requirements, storage estimates and troubleshooting: **[docs/ANTIGEM.md](docs/ANTIGEM.md)**.

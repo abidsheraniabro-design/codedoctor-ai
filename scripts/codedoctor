@@ -1,0 +1,112 @@
+#!/usr/bin/env bash
+# CodeDoctor AI command for Antigem.
+#
+#   codedoctor              start (if needed) and open the app
+#   codedoctor start        run in the foreground
+#   codedoctor bg|stop      background start / stop
+#   codedoctor restart      restart in the background
+#   codedoctor status       health, URL and PID
+#   codedoctor doctor       show the container environment
+#   codedoctor logs         follow the background log
+#   codedoctor setup        install/repair the app
+#   codedoctor setup-android  install the APK toolchain too
+#   codedoctor update       git pull, rebuild and restart
+#   codedoctor url          print the local URL
+#
+# Install it on PATH with: bash scripts/install-antigem-command.sh
+set -euo pipefail
+
+SELF="$(readlink -f "${BASH_SOURCE[0]}" 2>/dev/null || printf '%s' "${BASH_SOURCE[0]}")"
+ROOT="$(cd "$(dirname "$SELF")/.." && pwd)"
+# shellcheck source=scripts/antigem-common.sh
+. "$ROOT/scripts/antigem-common.sh"
+
+antigem_load_env
+PORT="$(antigem_port)"
+HOST="${CODEDOCTOR_HOST:-127.0.0.1}"
+BROWSE_HOST="$HOST"
+[ "$BROWSE_HOST" = "0.0.0.0" ] && BROWSE_HOST="127.0.0.1"
+URL="http://$BROWSE_HOST:$PORT"
+LOG="$ANTIGEM_STATE_DIR/server.log"
+
+is_running() {
+  curl -fsS --max-time 2 "$URL/api/health" >/dev/null 2>&1
+}
+
+open_browser() {
+  if command -v termux-open-url >/dev/null 2>&1; then
+    termux-open-url "$URL"
+  elif command -v xdg-open >/dev/null 2>&1; then
+    xdg-open "$URL" >/dev/null 2>&1 &
+  elif command -v am >/dev/null 2>&1; then
+    am start -a android.intent.action.VIEW -d "$URL" >/dev/null 2>&1
+  else
+    echo "Open this URL in your browser: $URL"
+  fi
+}
+
+command="${1:-open}"
+if [ "$#" -gt 0 ]; then shift; fi
+
+case "$command" in
+  open)
+    if ! is_running; then
+      bash "$ROOT/scripts/antigem-start.sh" --bg
+    fi
+    echo "CodeDoctor AI: $URL"
+    open_browser
+    ;;
+  start)
+    exec bash "$ROOT/scripts/antigem-start.sh" "$@"
+    ;;
+  bg|background)
+    exec bash "$ROOT/scripts/antigem-start.sh" --bg "$@"
+    ;;
+  stop)
+    exec bash "$ROOT/scripts/antigem-stop.sh"
+    ;;
+  restart)
+    bash "$ROOT/scripts/antigem-stop.sh" >/dev/null 2>&1 || true
+    exec bash "$ROOT/scripts/antigem-start.sh" --bg "$@"
+    ;;
+  status)
+    if is_running; then
+      echo "running: $URL"
+      [ -f "$ANTIGEM_STATE_DIR/server.pid" ] && echo "PID:     $(cat "$ANTIGEM_STATE_DIR/server.pid")"
+    else
+      echo "stopped"
+      exit 1
+    fi
+    ;;
+  url)
+    echo "$URL"
+    ;;
+  logs|log)
+    [ -f "$LOG" ] || antigem_die "no background log yet. Start with: codedoctor bg"
+    exec tail -f "$LOG"
+    ;;
+  doctor)
+    exec bash "$ROOT/scripts/antigem-doctor.sh"
+    ;;
+  setup)
+    exec bash "$ROOT/scripts/antigem-setup.sh" "$@"
+    ;;
+  setup-android|android)
+    exec bash "$ROOT/scripts/antigem-setup.sh" --with-android "$@"
+    ;;
+  update)
+    echo "Updating from $(git -C "$ROOT" remote get-url origin 2>/dev/null || echo 'the current checkout')..."
+    git -C "$ROOT" pull --ff-only
+    bash "$ROOT/scripts/antigem-setup.sh" --rebuild
+    bash "$ROOT/scripts/antigem-stop.sh" >/dev/null 2>&1 || true
+    exec bash "$ROOT/scripts/antigem-start.sh" --bg
+    ;;
+  -h|--help|help)
+    sed -n '2,20p' "$SELF"
+    ;;
+  *)
+    echo "unknown command: $command" >&2
+    sed -n '2,20p' "$SELF" >&2
+    exit 2
+    ;;
+esac

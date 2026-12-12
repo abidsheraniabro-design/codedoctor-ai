@@ -140,6 +140,22 @@ bash scripts/antigem-start.sh --bg
 
 The script waits for `/api/health` before reporting success, so "Ready" means the backend is really responding. Logs are written to `.antigem/server.log`.
 
+### Shortcut command (optional)
+
+Install a `codedoctor` command on Antigem's `PATH`:
+
+```bash
+bash scripts/install-antigem-command.sh
+
+codedoctor            # start if needed, then open the browser
+codedoctor status
+codedoctor logs
+codedoctor doctor
+codedoctor restart
+codedoctor stop
+codedoctor update
+```
+
 ### Custom address
 
 ```bash
@@ -342,6 +358,11 @@ bash scripts/antigem-setup.sh --with-android
 bash scripts/antigem-start.sh --bg
 # open http://127.0.0.1:8000
 bash scripts/antigem-stop.sh
+
+# optional shortcut
+bash scripts/install-antigem-command.sh
+codedoctor status
+codedoctor open
 
 # diagnostics
 bash scripts/antigem-doctor.sh
